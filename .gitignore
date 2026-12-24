@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.drawio-export-*/
+out/
+dist/
+*.pdf
+*.svg
+*.png
+.DS_Store
+Thumbs.db
