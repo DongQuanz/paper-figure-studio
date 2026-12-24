@@ -51,3 +51,17 @@ If draw.io Desktop CLI is unavailable on the current machine, validate with `che
 2. **Verify print legibility:** Confirm effective font sizes (≥ 6–7 pt) and stroke widths (≥ 0.5 pt) from `check --width-mm` and visual inspection. For any embedded rasters, verify ≥ 300 DPI at placed width.
 3. **Verify vector portability:** Confirm PDF/SVG preserves vector paths and selectable text. If a journal or vector editor rejects `<foreignObject>`, switch affected labels to `html=0;whiteSpace=nowrap` with `&#xa;` line breaks and re-export. Check Type 3 font restrictions (`pdffonts figure.pdf` if available) and CJK/math glyphs in the actual PDF.
 4. **Cross-check against the brief & caption:** Verify every panel letter, abbreviation, arrow direction, residual/skip connection, train-vs-inference distinction, unit, denominator, and plotted number. Fix defects in the editable master, re-export, and report what was checked plus any remaining caveats.
+
+## 4. Placement check
+
+A correct export can still be missing from the paper. After compiling the manuscript:
+
+1. Open the page that contains the figure and inspect it at 100% zoom, next to the surrounding text.
+2. Confirm the included file is the current export: check the path in the LaTeX source and that the export is newer than its master.
+3. Compare `figures/MANIFEST.md` with the PDF. Report every `approved` figure that is missing and every `retired` figure that is still there.
+
+```markdown
+| Figure | Master | Script / data | Export used in the paper | Status | Date |
+|---|---|---|---|---|---|
+| 2 (overview) | figures/overview.drawio | - | figures/overview.pdf | in PDF | 2026-01-15 |
+```

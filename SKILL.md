@@ -1,52 +1,86 @@
 ---
 name: paper-figure-studio
-description: Create, revise, or review publication-grade figures for scientific papers, including model architectures, mechanisms, workflows, graphical abstracts, and composite panels combining schematics with quantitative plots. Use whenever a task calls for editable draw.io or vector source, print-scale verification, or publication-ready PDF/SVG/PNG exports.
+description: Decide, design, create, revise, or review publication-grade figures for scientific papers, including overview and motivation figures, model architectures, mechanisms, result plots, and composite panels. Use whenever a paper needs a figure, a figure looks weak or repeats a table, or the task calls for editable draw.io, TikZ, or plotting-script source, print-scale verification, or PDF/SVG/PNG export and placement in the manuscript.
 ---
 
 # Paper Figure Studio
 
-Design, author, validate, and visually verify publication figures grounded in the manuscript's actual methods, code, and data.
+Turn one claim into one figure a reader gets in seconds, remembers afterwards, and can trust.
 
 ## Hard rules
 
-- **Source-grounded only:** Trace every node, arrow, panel label, unit, and plotted number to the manuscript, code, or supplied results. Never invent edges, metrics, baselines, or sample sizes.
-- **One editable master per panel:** Derive all deliverable exports (PDF/SVG/PNG) from the editable master; when revising, edit the master and re-export.
-- **Inspect at print width:** Never deliver an unrendered or uninspected figure. Check typography, stroke weight, arrow routing, and clipping at the target column width.
-- **Colorblind- and grayscale-safe:** Never rely on color alone for a scientifically meaningful distinction—pair color with labels, line styles, or markers.
+- **Source-grounded only:** Trace every node, arrow, label, unit, and plotted number to the manuscript, code, or result files. Never invent edges, metrics, baselines, or sample sizes. Read numbers from files; never type them in.
+- **A figure must earn its area:** It shows something the text and tables cannot: a mechanism, a shape, a trade-off, a failure. If it only redraws a table, drop it or change the question.
+- **One editable master per panel:** Derive all exports from it. When revising, edit the master and re-export.
+- **Inspect at print width:** Never deliver an unrendered or uninspected figure.
+- **Colorblind- and grayscale-safe:** Pair color with labels, line styles, or markers.
+- **No silent changes:** Never drop, shrink, merge, or move an existing figure without saying so.
+- **Done means in the PDF:** An approved figure is finished only when the compiled manuscript shows it.
 
 ## Workflow
 
-1. **Ground in the source & write a compact brief.**
-   Identify the figure's main message, reading order, target venue/column width (default: 85–90 mm single-col, 170–180 mm two-col), required formats, and draft caption. Distinguish data flow, training-only paths, interventions, and hypotheses explicitly. State reversible assumptions and proceed; ask only about missing facts that would change scientific meaning.
+### 1. Write the figure contract
+```text
+Question the reader has at this point in the paper:
+One-sentence answer the figure gives:
+What would be lost without it (and why a table is not enough):
+Panels: a - role | b - role ...
+Evidence: result files / code / manuscript lines
+Width, venue, formats:
+```
+- Give every panel a different job: setup, concrete example, main effect, control, breakdown, failure case. Two panels showing the same comparison under different metrics are one panel.
+- Cover a panel with your hand. If the claim still stands, remove that panel.
+- Ask only about missing facts that would change scientific meaning.
 
-2. **Choose the master source format.**
+### 2. Look for the strongest form
+Before drawing a new overview, motivation, or main-result figure, sketch **2-3 genuinely different ideas using the real numbers**: different visual form, not different colors. For each, state what the reader notices first and its weakness, then recommend one.
 
-   | Figure type | Default master | Reference to read |
-   | --- | --- | --- |
-   | Architecture, workflow, mechanism, graphical abstract | Native `.drawio` (uncompressed XML) | [references/diagrams.md](references/diagrams.md) |
-   | Quantitative plot or mixed schematic + data panels | Reproducible plotting script (vector PDF/SVG) + `.drawio` / LaTeX composition | [references/data-figures.md](references/data-figures.md) |
-   | User-requested SVG, TikZ, or PPTX | Requested format as master | [references/diagrams.md](references/diagrams.md) |
+Memorable comes from the idea: one dominant element, a real example carried through, a contrast visible at a glance. It does not come from gradients, 3D, icons, or decoration.
 
-   For open spatial compositions or unfamiliar visual metaphors, an optional concept pass (rough layout sketch or ImageGen) may explore composition—treat generated text/arrows as layout ideas only and rebuild everything from the verified brief.
+**Get the author's choice before polishing.** Skip this step for small edits, for a figure whose form is already decided, or when working unattended; then pick one, say why, and keep the sketches.
 
-3. **Author at print scale.**
-   Follow the layout patterns, typography rules, Okabe-Ito colorblind-safe palette, and draw.io XML conventions in [references/diagrams.md](references/diagrams.md) (and [references/data-figures.md](references/data-figures.md) for quantitative panels).
+### 3. Choose the master format
 
-4. **Validate structure, print scale, and export.**
-   Read [references/review.md](references/review.md). For `.drawio` masters, run the bundled helper (pure Python 3.10+ stdlib):
-   ```sh
-   python scripts/drawio_figure.py check figure.drawio --width-mm 175
-   python scripts/drawio_figure.py export figure.drawio --width-mm 175 --formats pdf svg png --grayscale --force
-   ```
+| Figure type | Default master | Reference |
+| --- | --- | --- |
+| Architecture, workflow, mechanism, graphical abstract | Native `.drawio` (uncompressed XML) | [references/diagrams.md](references/diagrams.md) |
+| Quantitative plot or mixed schematic + data panels | Plotting script (vector PDF/SVG) + `.drawio` / LaTeX composition | [references/data-figures.md](references/data-figures.md) |
+| Manuscript already uses TikZ, SVG, or PPTX | Keep that format | [references/diagrams.md](references/diagrams.md) |
 
-5. **Inspect the actual render & revise.**
-   Open the rendered PNG (and grayscale preview when color encodes categories) or rasterized PDF at manuscript width. Verify every arrow, label, equation, unit, and plotted value against the brief and caption. Fix issues in the master, re-export, and report which files were checked plus any remaining caveats.
+Generated images may suggest composition only. Rebuild everything from the contract.
+
+### 4. Author at print scale
+- **The project's style wins.** If the paper has a style file (fonts, sizes, palette, method colors), use it. The defaults in the references apply only when there is none; then create one shared style file for the whole paper.
+- The same method keeps the same color and name in every figure and table.
+- Label directly on the plot when possible. Use at most 2-3 accent roles, and give the strongest one to the main point.
+- Spend area on information. Remove empty margins, repeated legends, and boxes around boxes.
+
+### 5. Validate and export
+Read [references/review.md](references/review.md). For `.drawio` masters:
+```sh
+python scripts/drawio_figure.py check figure.drawio --width-mm 175
+python scripts/drawio_figure.py export figure.drawio --width-mm 175 --formats pdf svg png --grayscale --force
+```
+
+### 6. Inspect the render
+Open it at manuscript width, then in grayscale. Check in this order:
+1. **Three-second test:** what does a newcomer notice first? Is it the answer in the contract?
+2. **Truth:** every arrow, label, unit, error bar, and value against its source.
+3. **Craft:** clipping, overlap, crossing arrows, aligned panels, legible type.
+
+Fix the master, not the export. If the three-second test fails twice, return to step 2: the form is wrong, not the styling.
+
+### 7. Put it in the paper
+- Insert it, reference it in the text, and compile. Open the page and look at it in place.
+- The caption's first sentence states the finding; then the data split, sample size, uncertainty, and abbreviations.
+- Update `figures/MANIFEST.md`: figure number, master, script, data file, status (`sketch / approved / in PDF / retired`), and date.
+- Compare the manifest with the compiled PDF. A `retired` figure still in the PDF, or an `approved` one missing from it, is an error to fix or report.
 
 ## Deliverables
+- Editable master, plus script and data pointer
+- Vector PDF (SVG/PNG when useful)
+- Caption
+- The manuscript page showing the figure, or a clear note that it is not placed yet
+- Attribution for reused assets
 
-- Editable master source (`.drawio`, plotting script + data pointer, or requested vector source)
-- Publication export (vector PDF by default, plus SVG/PNG when requested or helpful for review)
-- Draft figure caption (with sample units, abbreviations, and line-style/color semantics)
-- Source and license attribution for any reused external assets
-
-See [references/upstream.md](references/upstream.md) for upstream credits and optional FigGenie / PowerPoint extensions.
+See [references/upstream.md](references/upstream.md) for credits.

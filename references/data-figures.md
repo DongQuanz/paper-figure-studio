@@ -24,6 +24,8 @@
 
 ## 4. Matching Matplotlib / Seaborn plots to schematics
 
+If the paper already has a shared style file, import it and skip the defaults below. Otherwise save them once as the paper's style file and import that from every plotting script.
+
 Set physical figure size directly in inches (`mm / 25.4`) and export TrueType vector fonts (`pdf.fonttype = 42`) so journals never reject Type 3 bitmap fonts:
 
 ```python
