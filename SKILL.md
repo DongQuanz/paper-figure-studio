@@ -14,6 +14,8 @@ Turn one claim into one figure a reader gets in seconds, remembers afterwards, a
 - **One editable master per panel:** Derive all exports from it. When revising, edit the master and re-export.
 - **Inspect at print width:** Never deliver an unrendered or uninspected figure.
 - **Colorblind- and grayscale-safe:** Pair color with labels, line styles, or markers.
+- **Zero internal jargon:** Never leak internal run IDs, split codes, or folder names into labels, tables, titles, or captions; keep titles and captions concise without excessive inline CI clutter.
+- **Paper-wide style sync:** Maintain one shared style file; whenever typography, palette, or panel-label formatting changes, re-export **every** figure and TOC graphic together—never restyle only one figure.
 - **No silent changes:** Never drop, shrink, merge, or move an existing figure without saying so.
 - **Done means in the PDF:** An approved figure is finished only when the compiled manuscript shows it.
 
@@ -33,9 +35,11 @@ Width, venue, formats:
 - Ask only about missing facts that would change scientific meaning.
 
 ### 2. Look for the strongest form
-Before drawing a new overview, motivation, or main-result figure, sketch **2-3 genuinely different ideas using the real numbers**: different visual form, not different colors. For each, state what the reader notices first and its weakness, then recommend one.
+Before drawing a new overview, motivation, or main-result figure:
+- **Study venue & author references first:** Inspect 2–3 published figures from the target journal or the author's prior papers to match composition, visual density, typography, and aesthetic tone before sketching.
+- Sketch **2–3 genuinely different ideas using the real numbers**: different visual form, not different colors. For each, state what the reader notices first and its weakness, then recommend one.
 
-Memorable comes from the idea: one dominant element, a real example carried through, a contrast visible at a glance. It does not come from gradients, 3D, icons, or decoration.
+Memorable comes from the idea: one dominant element, a **real concrete data instance** carried cleanly from Input → Output (never abstract placeholder boxes like `Pos i / Neg j` or decorative clip-art icons), and **computational micro-glyphs** (tokens, stacked encoder layers, matrix slices, pooled vectors, tapered heads, compact symbol legend) instead of empty rectangles labeled with model names. It does not come from gradients, 3D, or loud neon blocks.
 
 **Get the author's choice before polishing.** Skip this step for small edits, for a figure whose form is already decided, or when working unattended; then pick one, say why, and keep the sketches.
 
@@ -63,10 +67,11 @@ python scripts/drawio_figure.py export figure.drawio --width-mm 175 --formats pd
 ```
 
 ### 6. Inspect the render
-Open it at manuscript width, then in grayscale. Check in this order:
+Open it at manuscript width (300 DPI color), then in grayscale, then inside the compiled PDF. Check in this order:
 1. **Three-second test:** what does a newcomer notice first? Is it the answer in the contract?
-2. **Truth:** every arrow, label, unit, error bar, and value against its source.
-3. **Craft:** clipping, overlap, crossing arrows, aligned panels, legible type.
+2. **Truth:** every arrow, label, unit, error bar, and value against its source; zero internal codes or jargon.
+3. **Craft:** clipping, overlap, crossing arrows, hatch over text, missing Unicode glyphs, aligned panels, legible type, and cross-figure font/palette parity.
+4. **Anti-AI-slop self-critique:** explicitly diagnose area imbalance, empty placeholder boxes, noisy callout arrows/text boxes over data, or generic slide-deck styling—and fix before presenting to the author.
 
 Fix the master, not the export. If the three-second test fails twice, return to step 2: the form is wrong, not the styling.
 

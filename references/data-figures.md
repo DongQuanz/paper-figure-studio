@@ -6,11 +6,13 @@
 - Treat metric definitions (e.g., average precision vs. trapezoidal AUPR; macro vs. micro F1) as part of the source of truth and state them in the caption.
 - Generate all quantitative marks, error bars, legends, and axes programmatically from the data file. Keep the plotting script, data pointer, and exact parameters beside the figure.
 
-## 2. Quantitative integrity rules
+## 2. Quantitative integrity & visual cleanliness rules
 
 - Plot paired observations as paired (slopegraphs, paired deltas, or connected points) when the experimental design is paired.
 - Use a zero baseline for length-encoded bars; if a zoomed axis, broken axis, log scale, or normalized metric is intentional, label it explicitly on the axis and in the caption.
 - Do not double-encode unrelated variables with the same color across panels. Share encodings across panels only when the category meaning is identical.
+- **No callout arrows or floating text boxes over curves/data:** Never annotate quantitative plots with arrows pointing onto curves or boxed callouts overlapping data regions. Separate dense series via dodged tracks, subtle alternating row bands (`#F7F9FC`), and frameless legends placed strictly outside curves/data.
+- **Clean terminology:** Strip 100% of internal run IDs, split codes, and directory labels from tick names, legends, titles, and captions. Keep titles concise and put exhaustive CI tables in tables/SI rather than crowding plots or prose.
 
 ## 3. Common venue column widths
 
@@ -24,9 +26,9 @@
 
 ## 4. Matching Matplotlib / Seaborn plots to schematics
 
-If the paper already has a shared style file, import it and skip the defaults below. Otherwise save them once as the paper's style file and import that from every plotting script.
+Save one shared style module for the entire manuscript and import it from **every** plotting script (Figures 1–N and TOC Graphic). Whenever font, palette, or panel-label formatting changes, re-export every figure together so the entire PDF stays visually unified.
 
-Set physical figure size directly in inches (`mm / 25.4`) and export TrueType vector fonts (`pdf.fonttype = 42`) so journals never reject Type 3 bitmap fonts:
+Set physical figure size directly in inches (`mm / 25.4`), embed TrueType vector fonts (`pdf.fonttype = 42`, zero Type 3), and avoid missing-glyph Unicode symbols (draw `✓`, `×`, snowflakes as vector paths):
 
 ```python
 import matplotlib as mpl
@@ -34,27 +36,34 @@ import matplotlib as mpl
 MM_TO_IN = 1 / 25.4
 
 mpl.rcParams.update({
-    "font.family": "sans-serif",
-    "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"],
-    "font.size": 8,
-    "axes.titlesize": 8.5,
-    "axes.labelsize": 8,
-    "xtick.labelsize": 7,
-    "ytick.labelsize": 7,
-    "legend.fontsize": 7,
-    "axes.linewidth": 0.7,
-    "lines.linewidth": 1.2,
+    "font.family": "serif",
+    "font.serif": ["Palatino Linotype", "Georgia", "DejaVu Serif"],
+    "mathtext.fontset": "stix",
+    "font.size": 8.0,
+    "axes.titlesize": 8.2,
+    "axes.titleweight": "bold",
+    "axes.labelsize": 7.8,
+    "xtick.labelsize": 7.1,
+    "ytick.labelsize": 7.3,
+    "legend.fontsize": 7.1,
+    "text.color": "#2B3440",
+    "axes.labelcolor": "#2B3440",
+    "xtick.color": "#2B3440",
+    "ytick.color": "#2B3440",
+    "axes.edgecolor": "#8D9BAA",
+    "axes.linewidth": 0.65,
+    "lines.linewidth": 1.25,
     "axes.spines.top": False,
     "axes.spines.right": False,
     "pdf.fonttype": 42,       # Embed TrueType fonts (avoid Type 3)
     "ps.fonttype": 42,
     "svg.fonttype": "none",   # Preserve editable SVG text
     "savefig.bbox": "tight",
-    "savefig.pad_inches": 0.03,
+    "savefig.pad_inches": 0.04,
 })
 
-# Okabe-Ito colorblind-safe cycle matching diagrams.md
-OKABE_ITO = ["#0072B2", "#D55E00", "#009E73", "#E69F00", "#56B4E9", "#CC79A7", "#475569"]
+# Muted mineral / botanical palette matching diagrams.md
+MINERAL_PALETTE = ["#466C8F", "#B35C52", "#3E7B6D", "#B5813E", "#9AA6B4"]
 ```
 
 ## 5. Composing mixed (schematic + data) figures

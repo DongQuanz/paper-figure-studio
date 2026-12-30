@@ -11,19 +11,34 @@
 | Worked example | One real (or explicitly marked illustrative) input carried through each step, values verified against source |
 | Graphical abstract | 3–6 source-grounded objects linked by their principal relationship; supporting detail goes in the caption |
 
-Use at most 1–2 reference figures when venue style matters. Study hierarchy, whitespace, and routing—never copy unverified structure.
+Use 2–3 reference figures from the target venue or the author's prior papers before sketching a main figure. Study hierarchy, whitespace, typography, and routing—never copy unverified structure.
+
+### Anti-"AI slop" craft rules for architecture & protocol diagrams
+- **Concrete instance over abstract placeholders:** Anchor the left/input block with one real source-grounded example (e.g., an actual accession ID, sequence/text snippet with soft inline highlight bands carried cleanly from Input → Output) instead of abstract placeholder boxes (`Pos i`, `Neg j`, `Box A`) or generic decorative clip-art icons.
+- **Computational micro-glyphs over empty boxes:** Represent real operations visually (individual token tiles, layered encoder cards with sub-blocks like `Self-attention` / `Feed-forward`, framed matrix slices, bracketed pooled vectors `[⋮]`, tapered projection/head trapezoids, plus a compact bottom symbol legend strip) rather than empty rectangles labeled only with a model name.
+- **Clean strokes & pure vector symbols:** Prefer crisp orthogonal connectors (`0.6–0.75 pt`) that never cross text; **never apply diagonal hatching (`hatch`) over text**; draw special symbols (`✓`, `×`, frozen snowflake `❄`) as pure vector line/polygon paths instead of Unicode glyphs that may trigger font fallback boxes.
 
 ## 2. Plan at manuscript print size
 
 - **Target widths (when venue is unspecified):** `85–90 mm` single-column, `170–180 mm` two-column.
-- **Typography & strokes at placed size:** Aim for **7–9 pt** body labels (never below **6 pt**), **8–10 pt** panel titles, **9–11 pt bold** panel letters (`a`, `b`, `c` or `A`, `B`, `C`), and **0.5–0.8 pt** primary strokes (never below **0.4 pt**).
+- **Typography & strokes at placed size:** Prefer a soft academic serif (`Palatino Linotype` / `Georgia` / `Charter` paired with `STIX` math, embedded TrueType, zero Type 3) unless the venue mandates sans-serif. Aim for **7–9 pt** body labels (never below **6 pt**), **8–10 pt** panel titles, unified bold panel tags `(a)`, `(b)`, `(c)`, soft charcoal ink (`#2B3440`), and **0.6–0.75 pt** primary strokes (never below **0.4 pt**).
 - **Canvas sizing tip:** At 96 px/inch, `1 mm ≈ 3.78 px`. Designing a two-column figure around `640–680 px` wide (or single-column around `320–340 px` wide) makes `12 px` text render at `~9 pt` with almost `1:1` scaling (`scale ≈ 1.0`).
 - **Grid & whitespace:** Snap coordinates to a `10 px` grid. Let alignment carry reading order instead of redundant numbering. Route connectors in dedicated whitespace corridors; keep feedback, residual, or training-only paths visually distinct (e.g., dashed stroke + explicit legend).
 
-## 3. Colorblind-safe academic palette (Okabe-Ito inspired, print-friendly)
+## 3. Colorblind-safe academic palettes (print-friendly)
 
-Use light neutral containers for grouping and at most **2–3 accented roles** per figure. Always pair color with text, shape, or line style so the figure still reads in grayscale.
+Prefer a **muted mineral / botanical pastel palette** (low visual fatigue, editorial look, distinct in grayscale luminance) over harsh saturated slide colors. Use light neutral containers (`#FAFBFD`) for grouping and at most **2–3 accented roles** per figure; always pair color with text, shape, or line style.
 
+### Default: Muted Mineral / Botanical Editorial Palette
+| Semantic role | Soft Fill | Accent / Stroke | Ink / Text |
+| --- | --- | --- | --- |
+| Primary ink / strokes | `#FAFBFD` (card) | `#8D9BAA` (dashed/hairline) | `#2B3440` / `#5A6878` |
+| Slate-Blue (primary / full context) | `#EAF0F6` | `#466C8F` | `#2B3440` |
+| Sage-Teal (positive / target span) | `#E6F2EE` | `#3E7B6D` | `#2B3440` |
+| Warm Ochre (auxiliary / head) | `#F7EFE2` | `#B5813E` | `#2B3440` |
+| Dusty Rose (negative / contrast) | `#F8EAE8` | `#B35C52` | `#2B3440` |
+
+### Alternative: High-Contrast Okabe-Ito Palette (when venue uses bright sans-serif)
 | Semantic role | Fill | Border / Accent | Text |
 | --- | --- | --- | --- |
 | Neutral module / backbone | `#F8FAFC` | `#475569` | `#0F172A` |

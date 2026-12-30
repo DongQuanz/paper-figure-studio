@@ -47,10 +47,10 @@ If draw.io Desktop CLI is unavailable on the current machine, validate with `che
 
 ## 3. Pre-delivery visual & scientific audit
 
-1. **Inspect at manuscript width:** Open the exported PNG (and `_gray.png`) or rasterize the PDF. Check both the full figure and zoomed dense regions for clipped labels, font substitution, broken math, arrows crossing text, accidental edge crossings, misaligned boxes, or excessive margins.
-2. **Verify print legibility:** Confirm effective font sizes (≥ 6–7 pt) and stroke widths (≥ 0.5 pt) from `check --width-mm` and visual inspection. For any embedded rasters, verify ≥ 300 DPI at placed width.
-3. **Verify vector portability:** Confirm PDF/SVG preserves vector paths and selectable text. If a journal or vector editor rejects `<foreignObject>`, switch affected labels to `html=0;whiteSpace=nowrap` with `&#xa;` line breaks and re-export. Check Type 3 font restrictions (`pdffonts figure.pdf` if available) and CJK/math glyphs in the actual PDF.
-4. **Cross-check against the brief & caption:** Verify every panel letter, abbreviation, arrow direction, residual/skip connection, train-vs-inference distinction, unit, denominator, and plotted number. Fix defects in the editable master, re-export, and report what was checked plus any remaining caveats.
+1. **Inspect at manuscript width (color + grayscale):** Open the exported 300-DPI PNG and `_gray.png` (or rasterized PDF). Check both the full figure and zoomed dense regions for clipped labels, font substitution, missing Unicode glyphs (zero matplotlib missing-glyph warnings), hatch lines over text, callout arrows/text boxes overlapping curves, arrows crossing text, accidental edge crossings, misaligned boxes, or excessive dead whitespace.
+2. **Verify print legibility & cross-figure parity:** Confirm effective font sizes (≥ 6–7 pt) and stroke widths (≥ 0.5 pt), and verify that **every figure and TOC graphic in the manuscript** shares the exact same font family, palette, and panel-label format (`(a), (b), (c)`). For embedded rasters, verify ≥ 300 DPI at placed width.
+3. **Verify vector portability:** Confirm PDF/SVG preserves vector paths and selectable text. If a journal or vector editor rejects `<foreignObject>`, switch affected labels to `html=0;whiteSpace=nowrap` with `&#xa;` line breaks and re-export. Run `pdffonts figure.pdf` to confirm 0 Type 3 bitmap fonts and clean CJK/math glyphs in the actual PDF.
+4. **Brutal anti-AI-slop self-critique & clean terminology:** Explicitly ask before handing to the author: *Does any block still look like generic AI slide boxes (`Pos i / Neg j`, empty labeled rectangles, clip-art icons, or loud neon fills)? Are any internal project/split codes still visible? Are titles and captions concise?* Fix every defect in the editable master, re-export, and report what was verified.
 
 ## 4. Placement check
 
