@@ -9,7 +9,7 @@ Works across **Antigravity**, **Claude Code**, and **Codex** on **Windows**, **m
 ## What it provides
 
 - **Source-grounded figure workflow** (`SKILL.md`): enforces tracing every node, arrow, unit, and plotted number back to the manuscript, code, or results.
-- **Diagram design & draw.io XML cheat sheet** (`references/diagrams.md`): content-led layout patterns, print-size canvas sizing, Okabe-Ito colorblind-safe academic palette, and portable draw.io XML style presets (`html=0;whiteSpace=nowrap` to avoid SVG `<foreignObject>` issues).
+- **Diagram design & draw.io XML cheat sheet** (`references/diagrams.md`): content-led layout patterns, print-size canvas sizing, soft, mineral and Okabe-Ito palettes, TikZ recipes, and portable draw.io XML style presets (`html=0;whiteSpace=nowrap` to avoid SVG `<foreignObject>` issues).
 - **Data & composite figure standards** (`references/data-figures.md`): venue column widths (Nature/Science, IEEE, NeurIPS/ICML, Oxford/Bioinformatics, Elsevier/Springer) and a matching Matplotlib `rcParams` template (`pdf.fonttype = 42`).
 - **Automated linter & cross-platform exporter** (`scripts/drawio_figure.py`, pure Python stdlib):
   - Validates compressed and uncompressed `.drawio` XML, root/layer hierarchy, unique IDs, parent cycles, geometry, and edge terminals.
@@ -17,6 +17,8 @@ Works across **Antigravity**, **Claude Code**, and **Codex** on **Windows**, **m
   - Flags tight-box text overflow, `html=1` / `<foreignObject>` portability hazards, and unrouted self-loops (`--strict` for CI).
   - Exports cropped **PDF**, **SVG**, and high-DPI **PNG** (plus optional `--grayscale` review preview) using local draw.io Desktop CLI, with automatic `xvfb-run` wrapping on headless Linux.
   - Supports multi-page `.drawio` files via `--page-index`.
+
+- **Page-flow check** (`scripts/page_flow.py`, needs Poppler): compares two builds of a paper and lists the pages whose text moved after a figure was replaced.
 
 ## Install as an agent skill
 
@@ -52,6 +54,9 @@ python scripts/drawio_figure.py export examples/minimal_architecture.drawio \
   --output-dir out \
   --force
 
+# After replacing a figure: which pages reflowed?
+python scripts/page_flow.py before.pdf after.pdf
+
 # Run unit tests (no draw.io installation required)
 python -m unittest discover -s tests -v
 ```
@@ -68,16 +73,18 @@ paper-figure-studio/
 ├── SKILL.md                          # Core skill instructions
 ├── agents/openai.yaml                # Codex skill metadata
 ├── references/
-│   ├── diagrams.md                   # Layouts, Okabe-Ito palette, draw.io XML cheat sheet
+│   ├── diagrams.md                   # Layouts, palettes, draw.io XML and TikZ recipes
 │   ├── data-figures.md               # Venue widths, Matplotlib rcParams, composite panels
 │   ├── review.md                     # CLI reference & pre-delivery audit checklist
 │   └── upstream.md                   # Upstream inspirations & extensions
 ├── scripts/
-│   └── drawio_figure.py              # Zero-dependency validator & exporter CLI
+│   ├── drawio_figure.py              # Zero-dependency validator & exporter CLI
+│   └── page_flow.py                  # Page-by-page reflow check for a compiled paper
 ├── examples/
 │   └── minimal_architecture.drawio   # Reference two-branch schematic
 └── tests/
-    └── test_drawio_figure.py         # Unit test suite
+    ├── test_drawio_figure.py         # draw.io CLI tests
+    └── test_page_flow.py             # Reflow check tests
 ```
 
 ## Credits & License

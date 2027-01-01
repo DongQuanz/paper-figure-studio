@@ -16,20 +16,35 @@ Use 2–3 reference figures from the target venue or the author's prior papers b
 ### Anti-"AI slop" craft rules for architecture & protocol diagrams
 - **Concrete instance over abstract placeholders:** Anchor the left/input block with one real source-grounded example (e.g., an actual accession ID, sequence/text snippet with soft inline highlight bands carried cleanly from Input → Output) instead of abstract placeholder boxes (`Pos i`, `Neg j`, `Box A`) or generic decorative clip-art icons.
 - **Computational micro-glyphs over empty boxes:** Represent real operations visually (individual token tiles, layered encoder cards with sub-blocks like `Self-attention` / `Feed-forward`, framed matrix slices, bracketed pooled vectors `[⋮]`, tapered projection/head trapezoids, plus a compact bottom symbol legend strip) rather than empty rectangles labeled only with a model name.
+- **Show structure, don't label it:** Draw a shared module **once** and let each input cross it in its own parallel lane. One box says "same weights"; separate lanes say "processed independently". Two boxes joined by a dashed line, the word *shared*, or wires to a weight block all make the reader decode a symbol first.
 - **Clean strokes & pure vector symbols:** Prefer crisp orthogonal connectors (`0.6–0.75 pt`) that never cross text; **never apply diagonal hatching (`hatch`) over text**; draw special symbols (`✓`, `×`, frozen snowflake `❄`) as pure vector line/polygon paths instead of Unicode glyphs that may trigger font fallback boxes.
 
 ## 2. Plan at manuscript print size
 
 - **Target widths (when venue is unspecified):** `85–90 mm` single-column, `170–180 mm` two-column.
-- **Typography & strokes at placed size:** Prefer a soft academic serif (`Palatino Linotype` / `Georgia` / `Charter` paired with `STIX` math, embedded TrueType, zero Type 3) unless the venue mandates sans-serif. Aim for **7–9 pt** body labels (never below **6 pt**), **8–10 pt** panel titles, unified bold panel tags `(a)`, `(b)`, `(c)`, soft charcoal ink (`#2B3440`), and **0.6–0.75 pt** primary strokes (never below **0.4 pt**).
+- **Typography & strokes at placed size:** Default to a soft rounded sans-serif (`Nunito`: regular for labels, bold for names, italic for symbols; it covers Vietnamese). Use a soft serif (`Palatino Linotype` / `Charter` with `STIX` math) when the author or venue wants figures to match serif body text. Embed the fonts, zero Type 3. Aim for **7–9 pt** body labels (never below **6 pt**), **8–10 pt** panel titles, unified bold panel tags `(a)`, `(b)`, `(c)`, soft charcoal ink (`#2B3440`), and **0.6–0.75 pt** primary strokes (never below **0.4 pt**).
 - **Canvas sizing tip:** At 96 px/inch, `1 mm ≈ 3.78 px`. Designing a two-column figure around `640–680 px` wide (or single-column around `320–340 px` wide) makes `12 px` text render at `~9 pt` with almost `1:1` scaling (`scale ≈ 1.0`).
 - **Grid & whitespace:** Snap coordinates to a `10 px` grid. Let alignment carry reading order instead of redundant numbering. Route connectors in dedicated whitespace corridors; keep feedback, residual, or training-only paths visually distinct (e.g., dashed stroke + explicit legend).
 
 ## 3. Colorblind-safe academic palettes (print-friendly)
 
-Prefer a **muted mineral / botanical pastel palette** (low visual fatigue, editorial look, distinct in grayscale luminance) over harsh saturated slide colors. Use light neutral containers (`#FAFBFD`) for grouping and at most **2–3 accented roles** per figure; always pair color with text, shape, or line style.
+Prefer **clear but softened colors** on near-white tinted panels over harsh slide colors or washed-out pastels. Use light neutral containers (`#FAFBFD`) for grouping and at most **2–3 accented roles** per figure; always pair color with text, shape, or line style.
 
-### Default: Muted Mineral / Botanical Editorial Palette
+### Default: Soft Clear Palette
+A midpoint between saturated slide colors and the quieter mineral palette below, which can look washed out on sans-serif figures.
+
+| Semantic role | Panel tint | Accent / stroke / text |
+| --- | --- | --- |
+| Ink / muted text / hairline | - | `#2C3249` / `#6A738A` / `#DADEE9` |
+| Indigo (backbone, baseline) | `#F4F6FD` | `#4F66B0` |
+| Brick red (the paper's main evidence, final result) | `#FEF7F4` | `#C04E3A` |
+| Teal (second evidence source, structure) | - | `#2A857A` |
+| Amber (learned weights) | - | `#DDA03C` |
+| Violet / sky blue (image / text modality) | - | `#A184CF` / `#60A3D6` |
+
+Use 12-25% tints of the accent for fills inside a panel. Mark the key result with a tint and an outline, not a solid block.
+
+### Alternative: Muted Mineral / Botanical Palette (quieter, serif figures)
 | Semantic role | Soft Fill | Accent / Stroke | Ink / Text |
 | --- | --- | --- | --- |
 | Primary ink / strokes | `#FAFBFD` (card) | `#8D9BAA` (dashed/hairline) | `#2B3440` / `#5A6878` |
@@ -71,6 +86,22 @@ Save `.drawio` files as **uncompressed** `<mxfile><diagram><mxGraphModel><root>.
 - **Stop-gradient / inhibitory edge:** use `endArrow=oval;endFill=0;` or explicit `sg` badge / T-bar (`endArrow=dash;`) and explain in the caption.
 - **Waypoints:** Whenever an edge crosses a box or overlaps another arrow, add `<Array as="points"><mxPoint x="..." y="..."/></Array>` inside `<mxGeometry relative="1" as="geometry">`.
 
-## 5. Optional concept pass
+## 5. TikZ masters
+
+- Build each figure as a standalone PDF and include it with `\includegraphics`. The figure font then needs no change to the manuscript preamble and renders the same under any engine. If a packaging script only collects `\input` files, extend it to ship the PDFs.
+- In Tectonic/XeLaTeX load the font by file name; the italic file is `Nunito-Italic`:
+  ```latex
+  \setmainfont{Nunito}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+  ```
+- Accents and descenders shift centered labels. Give every label the same cap-height box:
+  ```latex
+  t/.style={inner sep=0pt,outer sep=0pt,
+    execute at begin node={\setbox0\hbox\bgroup},
+    execute at end node={\egroup\ht0=\fontcharht\font`H\dp0=0pt\box0}}
+  ```
+- Keep colors in one `style.tex` read by every figure, and language labels behind one switch in the same master.
+- Set the bounding box explicitly and make the page exactly that size. When replacing a figure, measure the old one with `\setbox0\hbox{...}\typeout{\the\ht0}` and trim the canvas to match.
+
+## 6. Optional concept pass
 
 When a graphical abstract or unfamiliar visual metaphor is genuinely open-ended, sketch 2 rough compositions locally or run an ImageGen concept pass. Treat generated text, arrows, and shapes strictly as layout inspiration; rebuild the final `.drawio` independently from the verified brief.

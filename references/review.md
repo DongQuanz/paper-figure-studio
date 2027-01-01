@@ -57,8 +57,9 @@ If draw.io Desktop CLI is unavailable on the current machine, validate with `che
 A correct export can still be missing from the paper. After compiling the manuscript:
 
 1. Open the page that contains the figure and inspect it at 100% zoom, next to the surrounding text.
-2. Confirm the included file is the current export: check the path in the LaTeX source and that the export is newer than its master.
-3. Compare `figures/MANIFEST.md` with the PDF. Report every `approved` figure that is missing and every `retired` figure that is still there.
+2. Run `python scripts/page_flow.py before.pdf after.pdf` against a build made before the change. Any listed page without a changed figure means the text reflowed: correct the figure height, then recheck page limits.
+3. Confirm the included file is the current export: check the path in the LaTeX source and that the export is newer than its master.
+4. Compare `figures/MANIFEST.md` with the PDF. Report every `approved` figure that is missing and every `retired` figure that is still there.
 
 ```markdown
 | Figure | Master | Script / data | Export used in the paper | Status | Date |

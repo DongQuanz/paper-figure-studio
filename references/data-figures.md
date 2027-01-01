@@ -66,6 +66,8 @@ mpl.rcParams.update({
 MINERAL_PALETTE = ["#466C8F", "#B35C52", "#3E7B6D", "#B5813E", "#9AA6B4"]
 ```
 
+Use the font and palette chosen in [diagrams.md](diagrams.md) for the whole paper; the serif settings above suit serif figures. For Nunito, register the `.otf` files with `matplotlib.font_manager.fontManager.addfont(path)`, set `font.family` to `Nunito`, and check `pdffonts`, because a missing font silently falls back.
+
 ## 5. Composing mixed (schematic + data) figures
 
 - Export each quantitative panel as vector PDF/SVG at its **final placed width** so no post-hoc rescaling shrinks fonts or strokes.

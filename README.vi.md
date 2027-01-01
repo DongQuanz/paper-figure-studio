@@ -9,13 +9,15 @@ Hoạt động đồng nhất trên **Antigravity**, **Claude Code** và **Codex
 ## Tính năng chính
 
 - **Quy trình bám sát bản thảo (`SKILL.md`):** mọi nút, mũi tên, đơn vị và số liệu đều truy vết về phương pháp, mã nguồn hoặc bảng kết quả; không bịa chi tiết.
-- **Hướng dẫn thiết kế sơ đồ & bảng tra XML draw.io (`references/diagrams.md`):** bố cục theo quan hệ khoa học, bảng màu Okabe-Ito thân thiện người mù màu/in trắng đen, và bộ style XML `.drawio` chuẩn (`html=0;whiteSpace=nowrap` để tránh lỗi `<foreignObject>` khi xuất SVG).
+- **Hướng dẫn thiết kế sơ đồ & bảng tra XML draw.io (`references/diagrams.md`):** bố cục theo quan hệ khoa học, các bảng màu (mềm, trầm, Okabe-Ito), công thức TikZ, và bộ style XML `.drawio` chuẩn (`html=0;whiteSpace=nowrap` để tránh lỗi `<foreignObject>` khi xuất SVG).
 - **Chuẩn hình dữ liệu & hình ghép (`references/data-figures.md`):** bảng độ rộng cột của các tạp chí/hội nghị phổ biến (Nature/Science, IEEE, NeurIPS/ICML, Bioinformatics, Elsevier/Springer) và mẫu `rcParams` Matplotlib đồng bộ (`pdf.fonttype = 42` tránh lỗi Type 3 font).
 - **Công cụ kiểm tra & xuất đa nền tảng (`scripts/drawio_figure.py`):**
   - Kiểm tra cấu trúc `.drawio` nén/không nén, vòng lặp `parent`, geometry và đầu nối cạnh.
   - Tự tính **cỡ chữ thực tế (pt)** và **độ dày nét thực tế (pt)** tại độ rộng đặt hình trong bài báo (`--width-mm 85` hoặc `--width-mm 175`).
   - Cảnh báo chữ tràn khung, nhãn `html=1` gây `<foreignObject>`, và self-loop thiếu waypoint (`--strict` để báo lỗi cứng).
   - Xuất **PDF** (tự crop + báo kích thước `/MediaBox`), **SVG** (kiểm tra `viewBox` & `<foreignObject>`), **PNG** độ phân giải cao (tùy chọn `--grayscale` để kiểm tra bản in trắng đen), hỗ trợ chọn trang `--page-index` và tự bọc `xvfb-run` trên Linux không có màn hình.
+
+- **Kiểm dàn trang (`scripts/page_flow.py`, cần Poppler):** so hai bản PDF của bài báo và liệt kê các trang bị dàn lại sau khi thay hình.
 
 ## Cài đặt trên máy mới
 
@@ -47,6 +49,9 @@ python scripts/drawio_figure.py export examples/minimal_architecture.drawio \
   --grayscale \
   --output-dir out \
   --force
+
+# Sau khi thay hình: trang nào bị dàn lại?
+python scripts/page_flow.py before.pdf after.pdf
 
 # Chạy bộ unit test
 python -m unittest discover -s tests -v

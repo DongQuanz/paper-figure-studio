@@ -16,6 +16,8 @@ Turn one claim into one figure a reader gets in seconds, remembers afterwards, a
 - **Colorblind- and grayscale-safe:** Pair color with labels, line styles, or markers.
 - **Zero internal jargon:** Never leak internal run IDs, split codes, or folder names into labels, tables, titles, or captions; keep titles and captions concise without excessive inline CI clutter.
 - **Paper-wide style sync:** Maintain one shared style file; whenever typography, palette, or panel-label formatting changes, re-export **every** figure and TOC graphic together—never restyle only one figure.
+- **Preview outside the manuscript:** Draw and revise in a separate folder and show the author PDF/PNG. Touch the manuscript, its figure sources and its submission package only after approval.
+- **Restyling keeps the science:** Before changing colors or shapes, list what each one encodes in the current figure (modality, role, path) and check the new version against that list.
 - **No silent changes:** Never drop, shrink, merge, or move an existing figure without saying so.
 - **Done means in the PDF:** An approved figure is finished only when the compiled manuscript shows it.
 
@@ -57,6 +59,8 @@ Generated images may suggest composition only. Rebuild everything from the contr
 - **The project's style wins.** If the paper has a style file (fonts, sizes, palette, method colors), use it. The defaults in the references apply only when there is none; then create one shared style file for the whole paper.
 - The same method keeps the same color and name in every figure and table.
 - Label directly on the plot when possible. Use at most 2-3 accent roles, and give the strongest one to the main point.
+- Give each color one meaning and keep it across all figures. When the author calls the colors too loud or too pale, move **every** color in the shared style file by the same step; after one "too loud" and one "too pale", take the midpoint.
+- If a relation needs a word, a badge or a legend lookup to be understood, change the structure of the drawing first (see *Show structure* in [references/diagrams.md](references/diagrams.md)).
 - Spend area on information. Remove empty margins, repeated legends, and boxes around boxes.
 
 ### 5. Validate and export
@@ -76,7 +80,9 @@ Open it at manuscript width (300 DPI color), then in grayscale, then inside the 
 Fix the master, not the export. If the three-second test fails twice, return to step 2: the form is wrong, not the styling.
 
 ### 7. Put it in the paper
-- Insert it, reference it in the text, and compile. Open the page and look at it in place.
+- Back up the manuscript source and PDF, insert the figure, reference it in the text, and compile. Open the page and look at it in place.
+- Keep the old figure's placed height exactly; about 1 pt more can move text across many pages and break a page limit. Check with `python scripts/page_flow.py before.pdf after.pdf`: only the pages with changed figures may differ.
+- Find every live copy of the paper (translation, co-author's edit, submission package). Update the ones in scope and name the ones that still hold the old figure, since a later merge would bring it back.
 - The caption's first sentence states the finding; then the data split, sample size, uncertainty, and abbreviations.
 - Update `figures/MANIFEST.md`: figure number, master, script, data file, status (`sketch / approved / in PDF / retired`), and date.
 - Compare the manifest with the compiled PDF. A `retired` figure still in the PDF, or an `approved` one missing from it, is an error to fix or report.
